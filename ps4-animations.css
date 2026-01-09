@@ -1,0 +1,434 @@
+/* Animações estilo PlayStation 4 */
+
+/* Partículas flutuantes no fundo */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.6), 0 0 20px rgba(255, 255, 255, 0.4);
+    animation: float 10s infinite ease-in-out;
+}
+
+.particle:nth-child(1) {
+    width: 8px;
+    height: 8px;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 8s;
+}
+
+.particle:nth-child(2) {
+    width: 12px;
+    height: 12px;
+    left: 20%;
+    animation-delay: 1s;
+    animation-duration: 10s;
+}
+
+.particle:nth-child(3) {
+    width: 6px;
+    height: 6px;
+    left: 30%;
+    animation-delay: 2s;
+    animation-duration: 9s;
+}
+
+.particle:nth-child(4) {
+    width: 10px;
+    height: 10px;
+    left: 40%;
+    animation-delay: 0.5s;
+    animation-duration: 8.5s;
+}
+
+.particle:nth-child(5) {
+    width: 8px;
+    height: 8px;
+    left: 50%;
+    animation-delay: 1.5s;
+    animation-duration: 10s;
+}
+
+.particle:nth-child(6) {
+    width: 12px;
+    height: 12px;
+    left: 60%;
+    animation-delay: 2.5s;
+    animation-duration: 9.5s;
+}
+
+.particle:nth-child(7) {
+    width: 6px;
+    height: 6px;
+    left: 70%;
+    animation-delay: 1.2s;
+    animation-duration: 8s;
+}
+
+.particle:nth-child(8) {
+    width: 10px;
+    height: 10px;
+    left: 80%;
+    animation-delay: 2.2s;
+    animation-duration: 10s;
+}
+
+.particle:nth-child(9) {
+    width: 8px;
+    height: 8px;
+    left: 90%;
+    animation-delay: 0.8s;
+    animation-duration: 9s;
+}
+
+.particle:nth-child(10) {
+    width: 12px;
+    height: 12px;
+    left: 15%;
+    animation-delay: 1.8s;
+    animation-duration: 8.5s;
+}
+
+/* Estilos para partículas adicionais criadas dinamicamente */
+.particle:nth-child(n+11) {
+    width: 6px;
+    height: 6px;
+    animation-delay: calc(var(--delay, 0) * 1s);
+    animation-duration: calc(var(--duration, 9) * 1s);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Ondas de luz pulsantes */
+.light-waves {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(102, 126, 234, 0.15) 40%, transparent 70%);
+    animation: pulse 3s infinite ease-in-out;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 100px rgba(102, 126, 234, 0.3);
+}
+
+.wave:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.wave:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.wave:nth-child(3) {
+    animation-delay: 2s;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Efeito de brilho no fundo */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    animation: rotate 15s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Containers transparentes sem efeito */
+.login-container,
+.register-container {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border-radius: 20px;
+}
+
+/* Melhorar legibilidade do texto dentro dos containers semivazados */
+.login-container h1,
+.register-container h1,
+.login-container p,
+.register-container p,
+.login-container label,
+.register-container label {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.login-container input,
+.register-container input {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Animação de entrada melhorada */
+@keyframes slideInFromBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(80px) scale(0.8) rotateX(10deg);
+        filter: blur(15px);
+    }
+    60% {
+        transform: translateY(-10px) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+        filter: blur(0);
+    }
+}
+
+/* Efeito de ripple nos botões */
+.btn-login,
+.btn-register {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-login::after,
+.btn-register::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s, opacity 0.4s;
+    opacity: 1;
+}
+
+.btn-login:active::after,
+.btn-register:active::after {
+    width: 400px;
+    height: 400px;
+    opacity: 0;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+}
+
+/* Efeito de hover nos inputs - complementa estilos inline */
+.form-group input {
+    position: relative;
+}
+
+.form-group input:focus {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 0 0 4px rgba(102, 126, 234, 0.2),
+        0 15px 35px rgba(102, 126, 234, 0.4),
+        0 0 20px rgba(102, 126, 234, 0.3) !important;
+    border-color: #667eea !important;
+}
+
+/* Animação de texto */
+.login-header h1,
+.register-header h1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShimmer 2s ease-in-out infinite;
+    background-size: 300% auto;
+    text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+}
+
+@keyframes textShimmer {
+    0%, 100% {
+        background-position: 0% center;
+        filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+    }
+    50% {
+        background-position: 100% center;
+        filter: drop-shadow(0 0 20px rgba(118, 75, 162, 0.6));
+    }
+}
+
+/* Efeito de partículas de fundo dinâmicas */
+.floating-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.3;
+    animation: floatShape 15s infinite ease-in-out;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+.shape-circle {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+.shape-square {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.35);
+    transform: rotate(45deg);
+    box-shadow: 0 0 25px rgba(118, 75, 162, 0.5);
+}
+
+@keyframes floatShape {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-100px) translateX(150px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Efeito de brilho nos links */
+.register-link a,
+.login-link a,
+.forgot-password a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.register-link a::after,
+.login-link a::after,
+.forgot-password a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s ease;
+}
+
+.register-link a:hover::after,
+.login-link a:hover::after,
+.forgot-password a:hover::after {
+    width: 100%;
+}
+
+/* Garantir que o conteúdo fique acima das animações */
+.login-container,
+.register-container,
+.login-container *,
+.register-container * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Ajuste do body para suportar animações */
+body {
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+/* Partículas de clique (estilo do fundo, tamanho médio) */
+.click-particle {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.6), 0 0 20px rgba(255, 255, 255, 0.4);
+    animation: clickParticleFloat 8s ease-out forwards;
+}
+
+@keyframes clickParticleFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(var(--move-y, -100px)) translateX(var(--move-x, 50px)) rotate(var(--rotation, 360deg)) scale(0.5);
+    }
+}
+
