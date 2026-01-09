@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="ps4-animations.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .login-link p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .password-requirements {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="light-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-shapes" id="shapes"></div>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Criar Conta</h1>
+            <p>Preencha os dados para se cadastrar</p>
+        </div>
+        
+        <form id="registerForm" action="#" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">Nome</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Seu nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Sobrenome</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Seu sobrenome" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+                <div class="password-requirements">Mínimo de 6 caracteres</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirmar Senha</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirme sua senha" required>
+            </div>
+            
+            <button type="submit" class="btn-register">Criar Conta</button>
+        </form>
+        
+        <div class="login-link">
+            <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Criar partículas dinamicamente
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = (Math.random() * 100) + '%';
+            particle.style.width = (Math.random() * 8 + 6) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = (Math.random() * 3) + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Criar formas flutuantes
+        const shapesContainer = document.getElementById('shapes');
+        for (let i = 0; i < 15; i++) {
+            const shape = document.createElement('div');
+            shape.className = 'shape ' + (i % 2 === 0 ? 'shape-circle' : 'shape-square');
+            shape.style.width = (Math.random() * 50 + 30) + 'px';
+            shape.style.height = shape.style.width;
+            shape.style.left = Math.random() * 100 + '%';
+            shape.style.animationDelay = Math.random() * 5 + 's';
+            shape.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            shapesContainer.appendChild(shape);
+        }
+
+        // Sistema de mudança de cor de fundo ao clicar
+        const backgroundColors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+            'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+            'linear-gradient(135deg, #ff8a80 0%, #ea4c89 100%)',
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' // Volta ao original
+        ];
+        
+        let currentColorIndex = 0;
+
+        document.addEventListener('click', function(e) {
+            // Não mudar cor se clicar em inputs ou botões
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.closest('.register-container')) {
+                return;
+            }
+
+            // Mudar cor de fundo
+            currentColorIndex = (currentColorIndex + 1) % backgroundColors.length;
+            document.body.style.background = backgroundColors[currentColorIndex];
+            
+            // Criar efeito de explosão de partículas no ponto do clique
+            createClickParticles(e.clientX, e.clientY);
+        });
+
+        function createClickParticles(x, y) {
+            // Criar partículas no estilo do fundo, tamanho médio (6-10px)
+            const particleCount = 8;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'click-particle';
+                
+                // Tamanho médio (6-10px, similar às partículas do fundo mas um pouco maior)
+                const size = 6 + Math.random() * 4; // Entre 6px e 10px
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Posição inicial no ponto do clique
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                // Estilo igual às partículas do fundo
+                particle.style.background = 'rgba(255, 255, 255, 0.6)';
+                particle.style.boxShadow = '0 0 10px rgba(102, 126, 234, 0.6), 0 0 20px rgba(255, 255, 255, 0.4)';
+                
+                // Animação estilo float (como as partículas do fundo)
+                const direction = (Math.PI * 2 * i) / particleCount;
+                const distance = 50 + Math.random() * 100;
+                const moveX = Math.cos(direction) * distance;
+                const moveY = -100 - Math.random() * 50; // Movimento principalmente para cima
+                
+                // Duração da animação
+                const duration = 6 + Math.random() * 4; // Entre 6s e 10s
+                const rotation = 360 + Math.random() * 360;
+                
+                // Aplicar animação
+                particle.style.animation = `clickParticleFloat ${duration}s ease-out forwards`;
+                particle.style.setProperty('--move-x', moveX + 'px');
+                particle.style.setProperty('--move-y', moveY + 'px');
+                particle.style.setProperty('--rotation', rotation + 'deg');
+                
+                document.body.appendChild(particle);
+                
+                // Remover após a animação
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.remove();
+                    }
+                }, duration * 1000);
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validação de senha
+            if (password.length < 6) {
+                alert('A senha deve ter no mínimo 6 caracteres!');
+                return;
+            }
+            
+            // Validação de confirmação de senha
+            if (password !== confirmPassword) {
+                alert('As senhas não coincidem!');
+                return;
+            }
+            
+            // Desabilita o botão durante a requisição
+            const btnSubmit = e.target.querySelector('button[type="submit"]');
+            const textoOriginal = btnSubmit.textContent;
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Cadastrando...';
+            
+            // Faz requisição AJAX para o backend PHP
+            fetch('cadastro.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    password: password,
+                    confirmPassword: confirmPassword
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.sucesso) {
+                    alert(data.mensagem);
+                    // Redireciona para login após cadastro bem-sucedido
+                    window.location.href = 'login.html';
+                } else {
+                    alert(data.mensagem || 'Erro ao cadastrar usuário!');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao conectar com o servidor. Verifique se o servidor PHP está rodando.');
+            })
+            .finally(() => {
+                // Reabilita o botão
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = textoOriginal;
+            });
+        });
+    </script>
+</body>
+</html>
+
